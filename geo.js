@@ -15,6 +15,20 @@ const Geo = {
     }
     return out;
   },
+  // Share of `line` that runs within 20 m of the already-resampled `walked` points.
+  overlap(line, walked) {
+    const pts = Geo.resample(line, 20);
+    return pts.filter(p => walked.some(w => Math.abs(w[1] - p[1]) < .0002 && Geo.meters(p, w) < 20)).length / pts.length;
+  },
+  // Cut a track into consecutive pieces of about `size` metres that share their end points.
+  split(line, size) {
+    const out = []; let start = 0, d = 0;
+    for (let i = 1; i < line.length; i++) {
+      d += Geo.meters(line[i-1], line[i]);
+      if (d >= size || i === line.length - 1) { out.push(line.slice(start, i + 1)); start = i; d = 0; }
+    }
+    return out;
+  },
   tileXY(lon, lat, z) {
     const n = 2**z, r = lat * Math.PI / 180;
     return [(lon + 180) / 360 * n, (1 - Math.asinh(Math.tan(r)) / Math.PI) / 2 * n];

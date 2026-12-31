@@ -1,6 +1,7 @@
 # Open Trails (first version)
 
 Free trail map and route planner: USGS topo and satellite, layers, trail-snapping routes,
+Drag the line or a point to switch trails; "Close loop" returns by a different way.
 elevation, GPX import/export, offline area downloads. US only.
 
 ## Run it

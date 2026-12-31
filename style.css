@@ -12,4 +12,4 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4p
 #menu label:not(.btn){display:block;padding:4px 0}
 ul{list-style:none;padding:0;margin:0}li{display:flex;gap:6px;align-items:center;margin:4px 0}li span{flex:1}li button{padding:5px 9px}
 #status,.hint{margin:4px 0;color:#5c6b62;font-size:13px}
-.pin{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #d9480f}
+.pin{width:32px;height:32px;display:grid;place-items:center;cursor:grab}.pin i{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #d9480f}
