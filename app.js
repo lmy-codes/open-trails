@@ -18,6 +18,7 @@ const say = t => $('status').textContent = t;
 
 const style = { version: 8, sources: {}, layers: [] };
 for (const [id, s] of Object.entries(SOURCES)) {
+  if (id === 'relief') addDetail(style); // detail sits above the base maps, below the overlays
   style.sources[id] = { type: 'raster', tiles: [s.url], tileSize: 256, maxzoom: s.max, attribution: s.by };
   style.layers.push({ id, type: 'raster', source: id, layout: { visibility: id === 'topo' ? 'visible' : 'none' }, paint: { 'raster-opacity': s.opacity ?? 1 } });
 }
@@ -26,7 +27,7 @@ style.sources.preview = { type: 'geojson', data: { type: 'FeatureCollection', fe
 style.layers.push({ id: 'preview', type: 'line', source: 'preview', paint: { 'line-color': '#1c5fd4', 'line-width': 4, 'line-dasharray': [2, 1.5] } });
 style.layers.push({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#d9480f', 'line-width': 5 } });
 
-const map = new maplibregl.Map({ container: 'map', style, attributionControl: false, center: store.get('center', [-119.55, 37.74]), zoom: store.get('zoom', 12) });
+const map = new maplibregl.Map({ container: 'map', style, maxZoom: 19, attributionControl: false, center: store.get('center', [-119.55, 37.74]), zoom: store.get('zoom', 12) });
 map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-left');
 map.addControl(new maplibregl.NavigationControl(), 'top-right');
 map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
@@ -233,8 +234,14 @@ $('undo').onclick = () => queue = queue.then(() => { if (history.length) { legs 
 $('clear').onclick = () => { if (legs.length) edit(() => { legs = []; }); };
 $('more').onclick = () => { $('menu').hidden = !$('menu').hidden; $('more').setAttribute('aria-expanded', !$('menu').hidden); };
 
-document.querySelectorAll('[name=base]').forEach(r => r.onchange = () =>
-  ['topo', 'sat', 'sattopo'].forEach(id => map.setLayoutProperty(id, 'visibility', id === r.value ? 'visible' : 'none')));
+const base = () => document.querySelector('[name=base]:checked').value;
+const refreshDetail = () => showDetail(map, base());
+document.querySelectorAll('[name=base]').forEach(r => r.onchange = () => {
+  ['topo', 'sat', 'sattopo'].forEach(id => map.setLayoutProperty(id, 'visibility', id === r.value ? 'visible' : 'none'));
+  refreshDetail();
+});
+map.on('load', refreshDetail);
+addEventListener('online', refreshDetail); addEventListener('offline', refreshDetail);
 document.querySelectorAll('[data-layer]').forEach(c => c.onchange = () =>
   map.setLayoutProperty(c.dataset.layer, 'visibility', c.checked ? 'visible' : 'none'));
 

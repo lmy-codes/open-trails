@@ -10,6 +10,7 @@ Open http://localhost:8000. To use it on a phone, put this folder on any https h
 (GitHub Pages, Netlify, Cloudflare Pages), open it, and "Add to Home Screen".
 
 ## Limits
+- Sharp close-up maps need signal; offline shows the downloaded USGS tiles, which soften when zoomed far in.
 - Offline: maps, saved routes and elevation for downloaded areas work. Snapping to trails needs signal.
 - Routing uses the free public brouter.de server. For many users, run your own BRouter.
 - Public map servers are shared. Before a wide launch, host your own tiles (e.g. Protomaps).
@@ -17,5 +18,5 @@ Open http://localhost:8000. To use it on a phone, put this folder on any https h
 - Browsers can evict offline data, especially on iPhone. Check it before you leave signal.
 
 ## Credits
-USGS The National Map; BLM; OpenStreetMap contributors (ODbL); BRouter; Waymarked Trails;
+USGS The National Map; USDA NAIP; OpenFreeMap / OpenMapTiles; maplibre-contour; BLM; OpenStreetMap contributors (ODbL); BRouter; Waymarked Trails;
 Mapzen Terrain Tiles (see https://github.com/tilezen/joerd/blob/master/docs/attribution.md); MapLibre GL JS.

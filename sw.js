@@ -1,5 +1,5 @@
-const SHELL = 'shell-v3';
-const FILES = ['./', 'index.html', 'style.css?v=3', 'geo.js?v=3', 'app.js?v=3', 'manifest.json', 'icon.png', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css'];
+const SHELL = 'shell-v4';
+const FILES = ['./', 'index.html', 'style.css?v=3', 'geo.js?v=3', 'app.js?v=4', 'detail.js?v=4', 'vendor/maplibre-contour.js', 'manifest.json', 'icon.png', 'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css'];
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
