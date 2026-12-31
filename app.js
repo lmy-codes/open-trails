@@ -136,24 +136,33 @@ async function preview() {
   setPreview(c);
   setTimeout(() => { d.busy = false; if (d.to !== p) preview(); }, 350);
 }
+// A dot and a hand cursor show where the line can be grabbed.
+const handleEl = document.createElement('div'); handleEl.className = 'handle';
+const handle = new maplibregl.Marker({ element: handleEl });
+function hover(e) {
+  if (e.points) return;
+  const on = e.originalEvent.target === map.getCanvas() && legAt(e.point, 18);
+  map.getCanvas().style.cursor = on ? 'grab' : '';
+  if (on) handle.setLngLat(e.lngLat).addTo(map); else handle.remove();
+}
 function dragStart(e) {
   justDragged = false;
-  if (e.points?.length > 1) { drag = null; return setPreview([]); }
+  if (e.points?.length > 1) { drag = null; handle.remove(); return setPreview([]); }
   if (e.originalEvent.button > 0 || e.originalEvent.target !== map.getCanvas()) return;
-  const leg = legAt(e.point, e.points ? 24 : 12);
+  const leg = legAt(e.point, e.points ? 28 : 18);
   if (!leg) return;
   e.preventDefault(); // keep the map still while the line is being pulled
   drag = { leg, from: e.point, moved: false };
 }
 function dragMove(e) {
-  if (!drag) return;
+  if (!drag) return hover(e);
   if (!drag.moved && Math.hypot(e.point.x - drag.from.x, e.point.y - drag.from.y) < 8) return;
-  drag.moved = true; drag.to = [e.lngLat.lng, e.lngLat.lat]; preview();
+  drag.moved = true; handle.setLngLat(e.lngLat).addTo(map); drag.to = [e.lngLat.lng, e.lngLat.lat]; preview();
 }
 function dragEnd() {
   if (!drag) return;
   const { leg, moved, to } = drag;
-  drag = null; setPreview([]);
+  drag = null; setPreview([]); handle.remove();
   if (moved) { justDragged = true; bendLeg(leg, to); }
 }
 
