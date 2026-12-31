@@ -235,13 +235,16 @@ $('clear').onclick = () => { if (legs.length) edit(() => { legs = []; }); };
 $('more').onclick = () => { $('menu').hidden = !$('menu').hidden; $('more').setAttribute('aria-expanded', !$('menu').hidden); };
 
 const base = () => document.querySelector('[name=base]:checked').value;
-const refreshDetail = () => showDetail(map, base());
+let detailFailed = false; // weak signal: fall back to the USGS tiles rather than a blank close-up
+const refreshDetail = () => showDetail(map, base(), navigator.onLine && $('sharp').checked && !detailFailed);
+$('sharp').onchange = () => { detailFailed = false; refreshDetail(); };
+map.on('error', e => { if (e.sourceId === 'osm' && !detailFailed) { detailFailed = true; refreshDetail(); } });
 document.querySelectorAll('[name=base]').forEach(r => r.onchange = () => {
   ['topo', 'sat', 'sattopo'].forEach(id => map.setLayoutProperty(id, 'visibility', id === r.value ? 'visible' : 'none'));
   refreshDetail();
 });
-map.on('load', refreshDetail);
-addEventListener('online', refreshDetail); addEventListener('offline', refreshDetail);
+map.once('styledata', refreshDetail);
+addEventListener('online', () => { detailFailed = false; refreshDetail(); }); addEventListener('offline', refreshDetail);
 document.querySelectorAll('[data-layer]').forEach(c => c.onchange = () =>
   map.setLayoutProperty(c.dataset.layer, 'visibility', c.checked ? 'visible' : 'none'));
 

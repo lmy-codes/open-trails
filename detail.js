@@ -2,6 +2,7 @@
 // vector trails and labels (OpenFreeMap), contours built from elevation tiles, and 0.6 m aerial photos (NAIP).
 const DETAIL_ZOOM = 15;
 function addDetail(style) {
+  if (!navigator.onLine) return;
   const contour = new mlcontour.DemSource({ url: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png', encoding: 'terrarium', maxzoom: 13, worker: false });
   contour.setupMaplibre(maplibregl);
   style.glyphs = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
@@ -16,7 +17,7 @@ function addDetail(style) {
   const vec = (id, type, layer, rest) => add(id, type, { source: 'osm', 'source-layer': layer, ...rest });
   const label = { 'text-font': ['Noto Sans Regular'], 'text-size': 13 };
   const halo = color => ({ 'text-color': color, 'text-halo-color': '#fff', 'text-halo-width': 1.5 });
-  add('naip', 'raster', { source: 'naip' });
+  add('naip', 'raster', { source: 'naip', layout: { visibility: 'none' } });
   add('d-bg', 'background', { paint: { 'background-color': '#f2efe6' } });
   vec('d-green', 'fill', 'landcover', { filter: ['in', ['get', 'class'], ['literal', ['wood', 'grass', 'wetland']]], paint: { 'fill-color': '#d3e3c2' } });
   vec('d-water', 'fill', 'water', { paint: { 'fill-color': '#a9cfe8' } });
@@ -34,8 +35,7 @@ function addDetail(style) {
   vec('d-peak', 'symbol', 'mountain_peak', { layout: { ...label, 'text-field': ['get', 'name'] }, paint: halo('#222') });
 }
 // The drawn map needs signal; offline we keep showing the downloaded USGS tiles.
-function showDetail(map, base) {
-  const on = navigator.onLine;
+function showDetail(map, base, on) {
   for (const layer of map.getStyle().layers) {
     const id = layer.id;
     const show = id === 'naip' ? base !== 'topo' && on
