@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Open Trails</title>
+<meta name="theme-color" content="#24533b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <div class="stats">
+    <div><b id="dist">0.00</b><span>miles</span></div>
+    <div><b id="gain">0</b><span>ft gain</span></div>
+    <div><b id="loss">0</b><span>ft loss</span></div>
+  </div>
+  <canvas id="profile" height="70"></canvas>
+  <div class="row">
+    <button id="draw" aria-pressed="false">Draw route</button>
+    <button id="undo">Undo</button>
+    <button id="clear">Clear</button>
+    <button id="more" aria-expanded="false">Menu</button>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="menu" hidden>
+    <h2>Map</h2>
+    <label><input type="radio" name="base" value="topo" checked> Topo</label>
+    <label><input type="radio" name="base" value="sat"> Satellite</label>
+    <label><input type="radio" name="base" value="sattopo"> Satellite + topo</label>
+    <h2>Layers</h2>
+    <label><input type="checkbox" data-layer="relief"> Terrain shading</label>
+    <label><input type="checkbox" data-layer="lands"> Public lands (BLM data)</label>
+    <label><input type="checkbox" data-layer="trails"> Marked hiking routes (online only)</label>
+    <h2>Routing</h2>
+    <label><input type="checkbox" id="snap" checked> Snap to trails (needs signal)</label>
+    <h2>My routes</h2>
+    <div class="row"><input id="rname" placeholder="Route name" aria-label="Route name"><button id="save">Save</button></div>
+    <ul id="routes"></ul>
+    <div class="row"><button id="export">Export GPX</button><label class="btn">Import GPX<input type="file" id="import" accept=".gpx" hidden></label></div>
+    <h2>Offline maps</h2>
+    <p class="hint">Saves the area on screen (topo, satellite and elevation). Zoom in to the area you'll hike first.</p>
+    <div class="row"><button id="download">Download this area</button></div>
+    <ul id="areas"></ul>
+  </div>
+</div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

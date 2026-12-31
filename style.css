@@ -1,0 +1,15 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:15px system-ui,sans-serif;color:#17251d}
+#map{position:absolute;inset:0}
+#panel{position:absolute;z-index:3;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:380px;max-height:75%;overflow:auto;background:#fbfaf6;border-radius:14px;box-shadow:0 4px 18px #0004;padding:10px 12px}
+.stats{display:flex;gap:18px}.stats b{font-size:22px;margin-right:4px}.stats span{color:#5c6b62;font-size:13px}
+#profile{width:100%;height:70px;display:block}
+.row{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+button,.btn{font:inherit;padding:9px 12px;border:1px solid #24533b;background:#fff;color:#24533b;border-radius:9px;cursor:pointer}
+button[aria-pressed=true]{background:#24533b;color:#fff}
+input:not([type]){flex:1;min-width:0;font:inherit;padding:8px;border:1px solid #bbb;border-radius:9px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px}
+#menu label:not(.btn){display:block;padding:4px 0}
+ul{list-style:none;padding:0;margin:0}li{display:flex;gap:6px;align-items:center;margin:4px 0}li span{flex:1}li button{padding:5px 9px}
+#status,.hint{margin:4px 0;color:#5c6b62;font-size:13px}
+.pin{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #d9480f}
